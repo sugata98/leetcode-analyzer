@@ -28,6 +28,8 @@ function render({ apiKey, model, models }) {
   keyInput.placeholder = apiKey ? `Saved (ends in ${apiKey.slice(-4)})` : "Paste your key";
   removeBtn.hidden = !apiKey;
   $("steps").hidden = Boolean(apiKey);
+  // Saving a first key is also the user's agreement to the notice above the button.
+  saveBtn.textContent = apiKey ? "Save" : "Agree and save";
   const names = [...new Set([...models, model])];
   modelSelect.replaceChildren(
     ...names.map((name) => new Option(name + TIER_LABEL[modelTier(name)], name, false, name === model))

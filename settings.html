@@ -21,7 +21,7 @@
           and sign in with a Google account.
         </li>
         <li>Click <b>Create API key</b>, then copy the key.</li>
-        <li>Paste it below and click <b>Save</b>.</li>
+        <li>Paste it below and click <b>Agree and save</b>.</li>
       </ol>
 
       <form id="form">
@@ -38,8 +38,14 @@
         <select id="model"></select>
         <p id="model-hint" class="hint"></p>
 
+        <p id="consent" class="notice">
+          When you click <b>Analyze Code</b>, the problem, your code, and its
+          result are sent to Google's Gemini API to create the analysis. None of that is sent until you click.
+          <a href="https://github.com/sugata98/leetcode-analyzer/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy policy</a>
+        </p>
+
         <div class="actions">
-          <button id="save" type="submit">Save</button>
+          <button id="save" type="submit">Agree and save</button>
           <button id="remove" type="button" class="quiet" hidden>Remove key</button>
         </div>
         <p id="status" role="status"></p>

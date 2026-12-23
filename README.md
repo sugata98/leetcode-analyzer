@@ -12,7 +12,7 @@ It works with a free Gemini API key. You can see a sample analysis before adding
 
 1. Download or clone this repository.
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select this folder.
-3. The settings page opens. [Get a free Gemini API key](https://aistudio.google.com/app/apikey), paste it in, and click **Save**.
+3. The settings page opens. [Get a free Gemini API key](https://aistudio.google.com/app/apikey), paste it in, and click **Agree and save**.
 4. Submit a solution on LeetCode and click **⚡ Analyze Code**.
 
 To change the key or model later, click the extension's icon in the toolbar.
@@ -22,6 +22,8 @@ To change the key or model later, click the extension's icon in the toolbar.
 A new Gemini key starts on Google's free tier, which has daily limits. The default model, `gemini-helium`, works on it. If it's overloaded, the extension retries, then uses another free tier model for that analysis and tells you which one. For higher limits or paid-only models, turn on billing in Google AI Studio and keep using the same key. Google bills you directly.
 
 ## Privacy
+
+The full policy is in [PRIVACY.md](PRIVACY.md). In short:
 
 - Your API key is kept in `chrome.storage.local` on your computer. It isn't in the source code, isn't synced, can't be read by the LeetCode page, and is sent only to Google.
 - When you click Analyze, the problem text, your code, and the submission result go to the Gemini API. Google may use content sent on its free tier to improve its products; see the [Gemini API terms](https://ai.google.dev/gemini-api/terms).
@@ -42,6 +44,8 @@ A new Gemini key starts on Google's free tier, which has daily limits. The defau
 The graphs show the order of growth, not exact values. Every variable counts as input size, so `O(M * N)` is drawn as a quadratic curve. If an expression can't be read, only the text is shown.
 
 ## Development
+
+To build the Chrome Web Store upload, run `sh store/package.sh`. The listing text and images are in `store/`.
 
 There is no build step. After editing, reload the extension at `chrome://extensions` and refresh the LeetCode tab.
 

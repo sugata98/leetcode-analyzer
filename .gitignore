@@ -5,3 +5,4 @@
 *.crx
 *.zip
 node_modules/
+dist/
