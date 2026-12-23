@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Complexity Analyzer for LeetCode",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Analyzes your LeetCode submissions with Google Gemini: time/space complexity graphs, approach, and code style.",
   "minimum_chrome_version": "102",
   "permissions": ["storage"],
@@ -31,7 +31,7 @@
   "content_scripts": [
     {
       "matches": ["https://leetcode.com/problems/*"],
-      "js": ["complexity.js", "content.js"],
+      "js": ["complexity.js", "render.js", "sample-data.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
     }

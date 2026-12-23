@@ -6,7 +6,7 @@ A Chrome extension that reviews your LeetCode submissions with Google Gemini. It
 - **Approach:** the pattern you used, the best one for the problem, and its key idea
 - **Code style:** readability, structure, and concrete suggestions
 
-It works with a free Gemini API key.
+It works with a free Gemini API key. You can see a sample analysis before adding one.
 
 ## Setup
 
@@ -16,6 +16,10 @@ It works with a free Gemini API key.
 4. Submit a solution on LeetCode and click **⚡ Analyze Code**.
 
 To change the key or model later, click the extension's icon in the toolbar.
+
+### Free or paid
+
+A new Gemini key starts on Google's free tier, which has daily limits. The default model, `gemini-helium`, works on it. For higher limits or paid-only models, turn on billing in Google AI Studio and keep using the same key. Google bills you directly.
 
 ## Privacy
 
@@ -27,11 +31,13 @@ To change the key or model later, click the extension's icon in the toolbar.
 
 | File | Role |
 | --- | --- |
-| `content.js`, `content.css` | Adds the button, collects the submission, renders the results |
+| `content.js`, `content.css` | Adds the button and collects the submission |
+| `render.js` | Turns an analysis into the result cards |
 | `complexity.js` | Reads Big-O expressions and draws the graphs |
 | `background.js` | Builds the prompt, calls Gemini, caches results |
 | `gemini.js` | API requests, error messages, and saved settings |
 | `settings.html`, `settings.js`, `settings.css` | Settings popup and page |
+| `sample.html`, `sample.js`, `sample-data.js` | Sample analysis |
 
 The graphs show the order of growth, not exact values. Every variable counts as input size, so `O(M * N)` is drawn as a quadratic curve. If an expression can't be read, only the text is shown.
 

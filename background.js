@@ -1,6 +1,12 @@
 // Service worker: calls Gemini so the API key never reaches the LeetCode page.
 
-import { GeminiError, geminiFetch, getSettings } from "./gemini.js";
+import {
+  GeminiError,
+  geminiFetch,
+  getSettings,
+  modelTier,
+  supportsThinkingLevel,
+} from "./gemini.js";
 
 // Chrome stops a service worker whose fetch takes 30s to respond, so give up just before.
 const ANALYZE_TIMEOUT_MS = 28000;
@@ -81,8 +87,8 @@ async function analyze(payload, force) {
     responseMimeType: "application/json",
     responseSchema: RESPONSE_SCHEMA,
   };
-  // Gemini 3 and later take a thinking level. Low keeps the wait to a few seconds.
-  if (/^gemini-([3-9]|\d\d)/.test(model)) {
+  // Low thinking keeps the wait to a few seconds.
+  if (supportsThinkingLevel(model)) {
     generationConfig.thinkingConfig = { thinkingLevel: "LOW" };
   }
 
@@ -97,7 +103,16 @@ async function analyze(payload, force) {
         generationConfig,
       },
     }
-  );
+  ).catch((err) => {
+    // Google reports a paid-only model on a free key as a quota error.
+    if (err.code === "QUOTA" && modelTier(model) === "paid") {
+      throw new GeminiError(
+        "QUOTA",
+        `${model} is paid only. Turn on billing in Google AI Studio, or pick a free tier model in settings. If billing is already on, you've reached a rate limit, so wait a minute.`
+      );
+    }
+    throw err;
+  });
 
   const text = (data.candidates?.[0]?.content?.parts || [])
     .filter((p) => !p.thought)

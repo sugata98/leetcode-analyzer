@@ -1,4 +1,4 @@
-import { DEFAULT_MODEL, FALLBACK_MODELS, getSettings, listModels } from "./gemini.js";
+import { getSettings, listModels, modelTier } from "./gemini.js";
 
 const $ = (id) => document.getElementById(id);
 const keyInput = $("key");
@@ -12,15 +12,27 @@ function setStatus(text, kind = "") {
   $("status").className = kind;
 }
 
+const TIER_LABEL = { free: " (free tier)", paid: " (paid only)", "": "" };
+
+function showModelHint() {
+  $("model-hint").textContent =
+    modelTier(modelSelect.value) === "paid"
+      ? "This model needs a key with billing turned on."
+      : "";
+}
+modelSelect.addEventListener("change", showModelHint);
+
 // The saved key is never put back in the field; only its last 4 characters show.
 function render({ apiKey, model, models }) {
   keyInput.value = "";
   keyInput.placeholder = apiKey ? `Saved (ends in ${apiKey.slice(-4)})` : "Paste your key";
   removeBtn.hidden = !apiKey;
+  $("steps").hidden = Boolean(apiKey);
   const names = [...new Set([...models, model])];
   modelSelect.replaceChildren(
-    ...names.map((name) => new Option(name, name, false, name === model))
+    ...names.map((name) => new Option(name + TIER_LABEL[modelTier(name)], name, false, name === model))
   );
+  showModelHint();
 }
 
 $("form").addEventListener("submit", async (event) => {
@@ -72,5 +84,4 @@ toggleBtn.addEventListener("click", () => {
   toggleBtn.setAttribute("aria-pressed", String(show));
 });
 
-render({ apiKey: "", model: DEFAULT_MODEL, models: FALLBACK_MODELS });
 render(await getSettings());

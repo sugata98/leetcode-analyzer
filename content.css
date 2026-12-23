@@ -196,6 +196,7 @@ html[data-theme="dark"] #lca-analysis-panel {
 #lca-analysis-panel .lca-error { border-color: var(--lca-bad); }
 #lca-analysis-panel .lca-error .lca-card-title { color: var(--lca-bad); }
 
+#lca-analysis-panel .lca-footer:empty { display: none; }
 #lca-analysis-panel .lca-footer {
   display: flex;
   flex-wrap: wrap;
@@ -213,3 +214,5 @@ html[data-theme="dark"] #lca-analysis-panel {
   text-decoration: underline;
   cursor: pointer;
 }
+#lca-analysis-panel .lca-show-sample { margin-left: 12px; }
+#lca-analysis-panel .lca-sample-note { margin: 14px 0 8px; font-weight: 600; }

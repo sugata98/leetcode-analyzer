@@ -11,8 +11,18 @@
       <h1><img src="icons/icon48.png" alt="" width="22" height="22" />Complexity Analyzer for LeetCode</h1>
       <p>
         Submit a solution on LeetCode, then click <b>⚡ Analyze Code</b> on the
-        submission page.
+        submission page. <a href="sample.html" target="_blank">See a sample</a>
       </p>
+
+      <ol id="steps" hidden>
+        <li>
+          Open
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>
+          and sign in with a Google account.
+        </li>
+        <li>Click <b>Create API key</b>, then copy the key.</li>
+        <li>Paste it below and click <b>Save</b>.</li>
+      </ol>
 
       <form id="form">
         <label for="key">Gemini API key</label>
@@ -21,12 +31,12 @@
           <button id="toggle" type="button" class="quiet" aria-pressed="false">Show</button>
         </div>
         <p class="hint">
-          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key</a>.
-          It is stored in this browser only and sent only to Google.
+          Stored in this browser only, and sent only to Google.
         </p>
 
         <label for="model">Model</label>
         <select id="model"></select>
+        <p id="model-hint" class="hint"></p>
 
         <div class="actions">
           <button id="save" type="submit">Save</button>
@@ -34,6 +44,19 @@
         </div>
         <p id="status" role="status"></p>
       </form>
+
+      <details>
+        <summary>Free or paid?</summary>
+        <p>
+          A new key starts on Google's free tier, which has daily limits. Google may
+          use what you send on it to improve its products.
+        </p>
+        <p>
+          For higher limits or paid-only models, turn on billing in
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>
+          and keep using the same key. Google bills you directly.
+        </p>
+      </details>
     </main>
     <script type="module" src="settings.js"></script>
   </body>
