@@ -19,7 +19,7 @@ To change the key or model later, click the extension's icon in the toolbar.
 
 ### Free or paid
 
-A new Gemini key starts on Google's free tier, which has daily limits. The default model, `gemini-helium`, works on it. For higher limits or paid-only models, turn on billing in Google AI Studio and keep using the same key. Google bills you directly.
+A new Gemini key starts on Google's free tier, which has daily limits. The default model, `gemini-helium`, works on it. If it's overloaded, the extension retries, then uses another free tier model for that analysis and tells you which one. For higher limits or paid-only models, turn on billing in Google AI Studio and keep using the same key. Google bills you directly.
 
 ## Privacy
 
@@ -32,7 +32,7 @@ A new Gemini key starts on Google's free tier, which has daily limits. The defau
 | File | Role |
 | --- | --- |
 | `content.js`, `content.css` | Adds the button and collects the submission |
-| `render.js` | Turns an analysis into the result cards |
+| `render.js` | Turns an analysis into the result card |
 | `complexity.js` | Reads Big-O expressions and draws the graphs |
 | `background.js` | Builds the prompt, calls Gemini, caches results |
 | `gemini.js` | API requests, error messages, and saved settings |

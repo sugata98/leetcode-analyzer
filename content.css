@@ -1,54 +1,35 @@
-/* Styles are scoped with the lca- prefix to avoid clobbering LeetCode's own classes. */
-
-#lca-analyze-btn.lca-btn,
-#lca-analysis-panel .lca-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  height: 32px;
-  border: none;
-  border-radius: 6px;
-  background: #7c3aed;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-}
-#lca-analyze-btn.lca-btn { margin: 0 0 8px; }
-#lca-analysis-panel .lca-btn { margin-top: 10px; }
-#lca-analyze-btn.lca-btn:hover:not(:disabled),
-#lca-analysis-panel .lca-btn:hover { background: #6d28d9; }
-#lca-analyze-btn.lca-btn:disabled { opacity: 0.6; cursor: default; }
-#lca-analyze-btn:focus-visible,
-#lca-analysis-panel button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+/* Styles are scoped with the lca- prefix so they never touch LeetCode's own elements.
+   Sizes, radii and the tinted card match LeetCode's Analysis card. */
 
 /* Colors. LeetCode puts a "dark" class on <html> in dark mode. */
+#lca-analyze-btn,
 #lca-analysis-panel {
-  --lca-bg: #faf8ff;
-  --lca-plot: #ffffff;
-  --lca-border: #e4dcfa;
-  --lca-text: #1f2937;
-  --lca-muted: #626b7a;
-  --lca-title: #6d28d9;
-  --lca-faint: #d9d9e3;
+  --lca-card: linear-gradient(114deg, rgba(175, 82, 222, 0.06) 8%, rgba(0, 122, 255, 0.06) 150%);
+  --lca-plot: rgba(255, 255, 255, 0.65);
+  --lca-line: rgba(0, 0, 0, 0.08);
+  --lca-text: #262626;
+  --lca-muted: #666666;
+  --lca-accent: #7c3aed;
+  --lca-tint: rgba(124, 58, 237, 0.1);
+  --lca-tint-hover: rgba(124, 58, 237, 0.18);
+  --lca-faint: #d9d9e0;
   --lca-yours: #7c3aed;
   --lca-suggested: #0d9f6e;
   --lca-good: #15803d;
   --lca-warn: #b45309;
   --lca-bad: #dc2626;
 }
-html.dark #lca-analysis-panel,
-html[data-theme="dark"] #lca-analysis-panel {
-  --lca-bg: #1f1b2e;
-  --lca-plot: #1a1729;
-  --lca-border: #40375f;
-  --lca-text: #e5e7eb;
-  --lca-muted: #a3a3b8;
-  --lca-title: #c4b5fd;
-  --lca-faint: #403b58;
+html.dark #lca-analyze-btn,
+html.dark #lca-analysis-panel {
+  --lca-card: linear-gradient(114deg, rgba(175, 82, 222, 0.12) 8%, rgba(0, 122, 255, 0.12) 150%);
+  --lca-plot: rgba(0, 0, 0, 0.18);
+  --lca-line: rgba(255, 255, 255, 0.1);
+  --lca-text: #f5f5f5;
+  --lca-muted: #a8a8a8;
+  --lca-accent: #b9a5ff;
+  --lca-tint: rgba(152, 135, 239, 0.18);
+  --lca-tint-hover: rgba(152, 135, 239, 0.28);
+  --lca-faint: #4a4a52;
   --lca-yours: #9887ef;
   --lca-suggested: #0aac7a;
   --lca-good: #4ade80;
@@ -56,51 +37,80 @@ html[data-theme="dark"] #lca-analysis-panel {
   --lca-bad: #f87171;
 }
 
-#lca-analysis-panel.lca-panel {
-  margin: 12px 0 24px;
+/* Buttons: the same size and shape as LeetCode's Analysis and Solution. */
+#lca-analyze-btn,
+#lca-analysis-panel .lca-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--lca-tint);
+  color: var(--lca-accent);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+#lca-analyze-btn { align-self: center; }
+#lca-analyze-btn svg { flex: none; width: 14px; height: 14px; fill: currentColor; }
+#lca-analyze-btn.lca-compact { width: 32px; padding: 0; }
+#lca-analyze-btn.lca-compact span { display: none; }
+#lca-analyze-btn:hover:not(:disabled),
+#lca-analysis-panel .lca-btn:hover { background: var(--lca-tint-hover); }
+#lca-analyze-btn:disabled { opacity: 0.5; cursor: default; }
+#lca-analyze-btn:focus-visible,
+#lca-analysis-panel button:focus-visible { outline: 2px solid var(--lca-accent); outline-offset: 2px; }
+#lca-analysis-panel .lca-btn { margin: 10px 8px 0 0; }
+
+#lca-analysis-panel {
   width: 100%;
-  max-width: 900px;
   min-width: 0;
   box-sizing: border-box;
-  clear: both;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 20px;
   color: var(--lca-text);
-  white-space: normal;
 }
-
 #lca-analysis-panel .lca-card {
-  margin-bottom: 10px;
-  padding: 14px 16px;
-  box-sizing: border-box;
-  border: 1px solid var(--lca-border);
-  border-radius: 12px;
-  background: var(--lca-bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--lca-card);
   overflow-wrap: anywhere;
 }
+#lca-analysis-panel section + section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lca-line);
+}
+#lca-analysis-panel .lca-title,
 #lca-analysis-panel .lca-card-title {
-  margin-bottom: 8px;
+  margin: 0 0 6px;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--lca-title);
+  font-weight: 500;
+  color: var(--lca-accent);
 }
 
-#lca-analysis-panel .lca-row { display: flex; gap: 8px; margin: 3px 0; }
+#lca-analysis-panel .lca-row { display: flex; gap: 8px; margin: 2px 0; }
 #lca-analysis-panel .lca-row > span:last-child { flex: 1; min-width: 0; }
-#lca-analysis-panel .lca-label { color: var(--lca-muted); }
-#lca-analysis-panel .lca-row .lca-label { width: 90px; flex-shrink: 0; }
+#lca-analysis-panel .lca-label { font-size: 12px; color: var(--lca-muted); }
+#lca-analysis-panel .lca-row .lca-label { width: 76px; flex-shrink: 0; }
 
 #lca-analysis-panel .lca-ok { color: var(--lca-good); }
 #lca-analysis-panel .lca-improve { color: var(--lca-warn); }
 #lca-analysis-panel .lca-checks {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-bottom: 6px;
-  font-weight: 600;
+  gap: 2px 14px;
+  margin-bottom: 4px;
+  font-weight: 500;
 }
-#lca-analysis-panel .lca-verdict { color: var(--lca-good); }
+#lca-analysis-panel .lca-verdict { font-weight: 500; color: var(--lca-good); }
 #lca-analysis-panel .lca-fail .lca-verdict { color: var(--lca-bad); }
 
 /* Efficiency graphs: side by side, stacked when the pane is narrow. */
@@ -112,19 +122,18 @@ html[data-theme="dark"] #lca-analysis-panel {
 }
 #lca-analysis-panel .lca-metric {
   margin: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--lca-border);
-  border-radius: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
   background: var(--lca-plot);
 }
 #lca-analysis-panel .lca-metric-head { display: flex; justify-content: space-between; gap: 8px; }
 #lca-analysis-panel .lca-badge { font-size: 12px; font-weight: 600; white-space: nowrap; }
 #lca-analysis-panel .lca-bigo {
   display: block;
-  margin: 4px 0 6px;
+  margin: 0 0 4px;
   text-align: center;
-  font-size: 22px;
-  line-height: 1.3;
+  font-size: 20px;
+  line-height: 26px;
 }
 #lca-analysis-panel .lca-bigo,
 #lca-analysis-panel .lca-legend b {
@@ -139,7 +148,7 @@ html[data-theme="dark"] #lca-analysis-panel {
 #lca-analysis-panel .lca-chart {
   display: block;
   width: 100%;
-  max-width: 260px;
+  max-width: 220px;
   height: auto;
   margin: 0 auto;
 }
@@ -183,7 +192,7 @@ html[data-theme="dark"] #lca-analysis-panel {
   width: 16px;
   height: 16px;
   box-sizing: border-box;
-  border: 2px solid var(--lca-border);
+  border: 2px solid var(--lca-faint);
   border-top-color: var(--lca-yours);
   border-radius: 50%;
   animation: lca-spin 0.8s linear infinite;
@@ -193,26 +202,26 @@ html[data-theme="dark"] #lca-analysis-panel {
   #lca-analysis-panel .lca-spinner { animation-duration: 3s; }
 }
 
-#lca-analysis-panel .lca-error { border-color: var(--lca-bad); }
 #lca-analysis-panel .lca-error .lca-card-title { color: var(--lca-bad); }
 
-#lca-analysis-panel .lca-footer:empty { display: none; }
 #lca-analysis-panel .lca-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: 2px 12px;
+  margin-top: 12px;
   font-size: 12px;
   color: var(--lca-muted);
 }
+#lca-analysis-panel .lca-footer:empty { display: none; }
+#lca-analysis-panel .lca-links { display: flex; gap: 12px; }
 #lca-analysis-panel .lca-link {
   padding: 0;
   border: none;
   background: none;
   font: inherit;
-  color: var(--lca-title);
-  text-decoration: underline;
+  color: var(--lca-accent);
   cursor: pointer;
 }
-#lca-analysis-panel .lca-show-sample { margin-left: 12px; }
-#lca-analysis-panel .lca-sample-note { margin: 14px 0 8px; font-weight: 600; }
+#lca-analysis-panel .lca-link:hover { text-decoration: underline; }
+#lca-analysis-panel .lca-sample-note { margin: 14px 0 8px; font-weight: 500; }

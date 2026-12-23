@@ -86,48 +86,50 @@
         "Efficiency",
         isOptimal(e.currentTime, e.suggestedTime) && isOptimal(e.currentSpace, e.suggestedSpace),
       ],
-      ["Code Style", [c.readability, c.structure].every((r) => /^(good|excellent)$/i.test(r || ""))],
+      ["Code style", [c.readability, c.structure].every((r) => /^(good|excellent)$/i.test(r || ""))],
     ];
 
     return `
-      <div class="lca-card lca-summary ${didPass ? "" : "lca-fail"}">
-        <div class="lca-checks">
-          ${checks
-            .map(
-              ([name, ok]) =>
-                `<span class="${ok ? "lca-ok" : "lca-improve"}">${ok ? "✓" : "△"} ${name}</span>`
-            )
-            .join("")}
-        </div>
-        <div><b class="lca-verdict">${didPass ? "Accepted." : "Not accepted yet."}</b> ${escapeHtml(
-          v.summary || ""
-        )}</div>
-      </div>
-
       <div class="lca-card">
-        <div class="lca-card-title">👣 Approach</div>
-        ${row("Yours", a.current)}
-        ${row("Suggested", a.suggested)}
-        ${row("Key idea", a.keyIdea)}
-      </div>
+        <section class="${didPass ? "" : "lca-fail"}">
+          <div class="lca-checks">
+            ${checks
+              .map(
+                ([name, ok]) =>
+                  `<span class="${ok ? "lca-ok" : "lca-improve"}">${ok ? "✓" : "△"} ${name}</span>`
+              )
+              .join("")}
+          </div>
+          <div><b class="lca-verdict">${didPass ? "Accepted." : "Not accepted yet."}</b> ${escapeHtml(
+            v.summary || ""
+          )}</div>
+        </section>
 
-      <div class="lca-card">
-        <div class="lca-card-title">⚡ Efficiency</div>
-        <div class="lca-metrics">
-          ${renderMetric("Time", e.currentTime, e.suggestedTime)}
-          ${renderMetric("Space", e.currentSpace, e.suggestedSpace)}
-        </div>
-        <div>${escapeHtml(e.suggestions || "")}</div>
-      </div>
+        <section>
+          <h3 class="lca-title">Approach</h3>
+          ${row("Yours", a.current)}
+          ${row("Suggested", a.suggested)}
+          ${row("Key idea", a.keyIdea)}
+        </section>
 
-      <div class="lca-card">
-        <div class="lca-card-title">🎨 Code Style</div>
-        ${row("Readability", c.readability)}
-        ${row("Structure", c.structure)}
-        ${row("Suggestions", c.suggestions)}
-      </div>
+        <section>
+          <h3 class="lca-title">Efficiency</h3>
+          <div class="lca-metrics">
+            ${renderMetric("Time", e.currentTime, e.suggestedTime)}
+            ${renderMetric("Space", e.currentSpace, e.suggestedSpace)}
+          </div>
+          <div>${escapeHtml(e.suggestions || "")}</div>
+        </section>
 
-      <div class="lca-footer">${footer}</div>
+        <section>
+          <h3 class="lca-title">Code style</h3>
+          ${row("Readability", c.readability)}
+          ${row("Structure", c.structure)}
+          ${row("Suggestions", c.suggestions)}
+        </section>
+
+        <div class="lca-footer">${footer}</div>
+      </div>
     `;
   }
 

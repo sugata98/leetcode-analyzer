@@ -88,3 +88,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 #status { min-height: 1.5em; margin: 0; }
 #status.good { color: var(--good); }
 #status.bad { color: var(--bad); }
+
+#lca-analysis-panel {
+  margin: 16px 0;
+}

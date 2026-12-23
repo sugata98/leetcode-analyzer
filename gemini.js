@@ -31,10 +31,12 @@ const isTextModel = (name) =>
   name.startsWith("gemini-") &&
   !/image|banana|tts|audio|live|transcribe|decision|embedding|robotics|computer-use|omni/.test(name);
 
+export const BUSY_MESSAGE = "Gemini is overloaded right now. Try again in a minute.";
+
 export class GeminiError extends Error {
   constructor(code, message) {
     super(message);
-    this.code = code; // NO_KEY | BAD_KEY | MODEL | QUOTA | NETWORK | TIMEOUT | API
+    this.code = code; // NO_KEY | BAD_KEY | MODEL | QUOTA | BUSY | NETWORK | TIMEOUT | API
   }
 }
 
@@ -70,7 +72,7 @@ async function toGeminiError(res) {
     );
   }
   if (res.status === 503) {
-    return new GeminiError("API", "Gemini is overloaded right now. Try again shortly.");
+    return new GeminiError("BUSY", BUSY_MESSAGE);
   }
   return new GeminiError("API", `Gemini API error ${res.status}. ${message.slice(0, 300)}`);
 }

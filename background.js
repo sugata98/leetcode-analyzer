@@ -1,6 +1,8 @@
 // Service worker: calls Gemini so the API key never reaches the LeetCode page.
 
 import {
+  BUSY_MESSAGE,
+  FALLBACK_MODELS,
   GeminiError,
   geminiFetch,
   getSettings,
@@ -10,6 +12,7 @@ import {
 
 // Chrome stops a service worker whose fetch takes 30s to respond, so give up just before.
 const ANALYZE_TIMEOUT_MS = 28000;
+const RETRY_DELAY_MS = 2000;
 
 // By default content scripts can read storage.local. Limit it to extension pages.
 chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
@@ -70,19 +73,7 @@ function buildPrompt({ problem, code, language, stats }) {
   ].join("\n\n");
 }
 
-async function analyze(payload, force) {
-  const { apiKey, model } = await getSettings();
-  if (!apiKey) {
-    throw new GeminiError("NO_KEY", "Add your free Gemini API key to start analyzing submissions.");
-  }
-
-  // Submissions never change, so reuse the result until the browser closes.
-  const cacheKey = payload.submissionId && `analysis:${payload.submissionId}:${model}`;
-  if (cacheKey && !force) {
-    const cached = (await chrome.storage.session.get(cacheKey))[cacheKey];
-    if (cached) return { result: cached, model };
-  }
-
+async function requestAnalysis(model, apiKey, payload) {
   const generationConfig = {
     responseMimeType: "application/json",
     responseSchema: RESPONSE_SCHEMA,
@@ -121,9 +112,8 @@ async function analyze(payload, force) {
     .trim()
     .replace(/^```(?:json)?\s*|\s*```$/gi, "");
 
-  let result;
   try {
-    result = JSON.parse(text);
+    return JSON.parse(text);
   } catch {
     const reason = data.candidates?.[0]?.finishReason || data.promptFeedback?.blockReason;
     throw new GeminiError(
@@ -131,9 +121,53 @@ async function analyze(payload, force) {
       `Gemini didn't return a usable analysis${reason ? ` (${reason})` : ""}. Try again.`
     );
   }
+}
 
-  if (cacheKey) await chrome.storage.session.set({ [cacheKey]: result });
-  return { result, model };
+// After a few 503s, Chrome blocks an extension's requests to that URL for a while.
+// fetch reports that as a network error, so remember which models were just busy.
+const busyAt = new Map();
+
+function isBusy(err, model) {
+  if (err.code === "BUSY") {
+    busyAt.set(model, Date.now());
+    return true;
+  }
+  return err.code === "NETWORK" && Date.now() - (busyAt.get(model) || 0) < 60000;
+}
+
+// Overloads are usually short and hit one model, so retry once, then use another
+// free tier model for this analysis. The saved choice doesn't change.
+async function analyzeWithRetry(model, apiKey, payload) {
+  const backup = FALLBACK_MODELS.find((name) => name !== model);
+  for (const [name, delay] of [[model, 0], [model, RETRY_DELAY_MS], [backup, 0]]) {
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    try {
+      const result = await requestAnalysis(name, apiKey, payload);
+      return name === model ? { result, model } : { result, model: name, busyModel: model };
+    } catch (err) {
+      // If the backup fails too, the overload is still the useful message.
+      if (name === model && !isBusy(err, name)) throw err;
+    }
+  }
+  throw new GeminiError("BUSY", BUSY_MESSAGE);
+}
+
+async function analyze(payload, force) {
+  const { apiKey, model } = await getSettings();
+  if (!apiKey) {
+    throw new GeminiError("NO_KEY", "Add your free Gemini API key to start analyzing submissions.");
+  }
+
+  // Submissions never change, so reuse the answer until the browser closes.
+  const cacheKey = payload.submissionId && `answer:${payload.submissionId}:${model}`;
+  if (cacheKey && !force) {
+    const cached = (await chrome.storage.session.get(cacheKey))[cacheKey];
+    if (cached) return cached;
+  }
+
+  const answer = await analyzeWithRetry(model, apiKey, payload);
+  if (cacheKey) await chrome.storage.session.set({ [cacheKey]: answer });
+  return answer;
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
