@@ -1,0 +1,215 @@
+/* Styles are scoped with the lca- prefix to avoid clobbering LeetCode's own classes. */
+
+#lca-analyze-btn.lca-btn,
+#lca-analysis-panel .lca-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#lca-analyze-btn.lca-btn { margin: 0 0 8px; }
+#lca-analysis-panel .lca-btn { margin-top: 10px; }
+#lca-analyze-btn.lca-btn:hover:not(:disabled),
+#lca-analysis-panel .lca-btn:hover { background: #6d28d9; }
+#lca-analyze-btn.lca-btn:disabled { opacity: 0.6; cursor: default; }
+#lca-analyze-btn:focus-visible,
+#lca-analysis-panel button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+/* Colors. LeetCode puts a "dark" class on <html> in dark mode. */
+#lca-analysis-panel {
+  --lca-bg: #faf8ff;
+  --lca-plot: #ffffff;
+  --lca-border: #e4dcfa;
+  --lca-text: #1f2937;
+  --lca-muted: #626b7a;
+  --lca-title: #6d28d9;
+  --lca-faint: #d9d9e3;
+  --lca-yours: #7c3aed;
+  --lca-suggested: #0d9f6e;
+  --lca-good: #15803d;
+  --lca-warn: #b45309;
+  --lca-bad: #dc2626;
+}
+html.dark #lca-analysis-panel,
+html[data-theme="dark"] #lca-analysis-panel {
+  --lca-bg: #1f1b2e;
+  --lca-plot: #1a1729;
+  --lca-border: #40375f;
+  --lca-text: #e5e7eb;
+  --lca-muted: #a3a3b8;
+  --lca-title: #c4b5fd;
+  --lca-faint: #403b58;
+  --lca-yours: #9887ef;
+  --lca-suggested: #0aac7a;
+  --lca-good: #4ade80;
+  --lca-warn: #fbbf24;
+  --lca-bad: #f87171;
+}
+
+#lca-analysis-panel.lca-panel {
+  margin: 12px 0 24px;
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+  box-sizing: border-box;
+  clear: both;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--lca-text);
+  white-space: normal;
+}
+
+#lca-analysis-panel .lca-card {
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--lca-border);
+  border-radius: 12px;
+  background: var(--lca-bg);
+  overflow-wrap: anywhere;
+}
+#lca-analysis-panel .lca-card-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lca-title);
+}
+
+#lca-analysis-panel .lca-row { display: flex; gap: 8px; margin: 3px 0; }
+#lca-analysis-panel .lca-row > span:last-child { flex: 1; min-width: 0; }
+#lca-analysis-panel .lca-label { color: var(--lca-muted); }
+#lca-analysis-panel .lca-row .lca-label { width: 90px; flex-shrink: 0; }
+
+#lca-analysis-panel .lca-ok { color: var(--lca-good); }
+#lca-analysis-panel .lca-improve { color: var(--lca-warn); }
+#lca-analysis-panel .lca-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+#lca-analysis-panel .lca-verdict { color: var(--lca-good); }
+#lca-analysis-panel .lca-fail .lca-verdict { color: var(--lca-bad); }
+
+/* Efficiency graphs: side by side, stacked when the pane is narrow. */
+#lca-analysis-panel .lca-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+#lca-analysis-panel .lca-metric {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--lca-border);
+  border-radius: 10px;
+  background: var(--lca-plot);
+}
+#lca-analysis-panel .lca-metric-head { display: flex; justify-content: space-between; gap: 8px; }
+#lca-analysis-panel .lca-badge { font-size: 12px; font-weight: 600; white-space: nowrap; }
+#lca-analysis-panel .lca-bigo {
+  display: block;
+  margin: 4px 0 6px;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.3;
+}
+#lca-analysis-panel .lca-bigo,
+#lca-analysis-panel .lca-legend b {
+  font-family: "Latin Modern Math", "STIX Two Text", Cambria, Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+#lca-analysis-panel .lca-legend b { font-size: 14px; }
+#lca-analysis-panel .lca-fn { font-style: normal; }
+#lca-analysis-panel sup { font-size: 0.68em; line-height: 0; vertical-align: super; }
+
+#lca-analysis-panel .lca-chart {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+}
+#lca-analysis-panel .lca-chart path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#lca-analysis-panel .lca-axis { stroke: var(--lca-faint); stroke-width: 1; }
+#lca-analysis-panel .lca-faint { stroke: var(--lca-faint); stroke-width: 2; }
+#lca-analysis-panel .lca-hit { stroke: transparent; stroke-width: 9; pointer-events: stroke; }
+#lca-analysis-panel .lca-curve:hover .lca-faint { stroke: var(--lca-muted); }
+#lca-analysis-panel .lca-yours { stroke: var(--lca-yours); stroke-width: 3; }
+#lca-analysis-panel .lca-suggested {
+  stroke: var(--lca-suggested);
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+
+#lca-analysis-panel .lca-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--lca-muted);
+}
+#lca-analysis-panel .lca-legend b { color: var(--lca-text); }
+#lca-analysis-panel .lca-key {
+  display: inline-block;
+  width: 16px;
+  margin-right: 5px;
+  border-top: 3px solid var(--lca-yours);
+  vertical-align: middle;
+}
+#lca-analysis-panel .lca-key-suggested { border-top: 3px dashed var(--lca-suggested); }
+
+#lca-analysis-panel .lca-loading { display: flex; align-items: center; gap: 10px; }
+#lca-analysis-panel .lca-spinner {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--lca-border);
+  border-top-color: var(--lca-yours);
+  border-radius: 50%;
+  animation: lca-spin 0.8s linear infinite;
+}
+@keyframes lca-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #lca-analysis-panel .lca-spinner { animation-duration: 3s; }
+}
+
+#lca-analysis-panel .lca-error { border-color: var(--lca-bad); }
+#lca-analysis-panel .lca-error .lca-card-title { color: var(--lca-bad); }
+
+#lca-analysis-panel .lca-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--lca-muted);
+}
+#lca-analysis-panel .lca-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--lca-title);
+  text-decoration: underline;
+  cursor: pointer;
+}

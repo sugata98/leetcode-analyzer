@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Complexity Analyzer for LeetCode settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main>
+      <h1><img src="icons/icon48.png" alt="" width="22" height="22" />Complexity Analyzer for LeetCode</h1>
+      <p>
+        Submit a solution on LeetCode, then click <b>⚡ Analyze Code</b> on the
+        submission page.
+      </p>
+
+      <form id="form">
+        <label for="key">Gemini API key</label>
+        <div class="field">
+          <input id="key" type="password" autocomplete="off" spellcheck="false" />
+          <button id="toggle" type="button" class="quiet" aria-pressed="false">Show</button>
+        </div>
+        <p class="hint">
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key</a>.
+          It is stored in this browser only and sent only to Google.
+        </p>
+
+        <label for="model">Model</label>
+        <select id="model"></select>
+
+        <div class="actions">
+          <button id="save" type="submit">Save</button>
+          <button id="remove" type="button" class="quiet" hidden>Remove key</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
